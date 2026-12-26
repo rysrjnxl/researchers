@@ -180,7 +180,6 @@ var PEOPLE = [
   }
   addEventListener("scroll",onScroll,{passive:true}); onScroll();
 
-  /* hero demo: detect, connect, suppress */
   var c=document.getElementById("demo"), g=c.getContext("2d"), W=400, H=300;
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var status=document.getElementById("status"), dot=document.getElementById("dot"), steps=document.querySelectorAll(".steps li");
@@ -207,7 +206,6 @@ var PEOPLE = [
     function box(x,y,w,h,r,c){g.fillStyle=c;g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill();}
     function line(c,w,fn){g.strokeStyle=c;g.lineWidth=w;g.lineCap="round";g.beginPath();fn();g.stroke();}
     function cable(){g.moveTo(108,222);g.bezierCurveTo(150,262,122,236,140,206);}
-    /* green control box (ESP32 and amplifier) */
     box(20,206,92,46,4,"#56623f");box(16,194,100,16,4,"#6a764f");
     box(34,197,22,10,1,"#aab6bb");
     for(var k=0;k<3;k++)box(27+k*28,216,22,28,2,"#4a5536");
@@ -215,10 +213,8 @@ var PEOPLE = [
     g.fillStyle=phase>0?"#5fd6e0":"#ff7a45";g.beginPath();g.arc(105,214,2.5,0,7);g.fill();
     line("#7d8a62",7,function(){g.moveTo(66,196);g.bezierCurveTo(4,176,-4,268,66,240);});
     box(59,192,14,30,6,"#2a2226");
-    /* cable to the tube */
     line("#8c3350",3,cable);
     if(phase===1||phase===2){g.setLineDash([3,10]);g.lineDashOffset=-t*50;line("#5fd6e0",2.5,cable);g.setLineDash([]);}
-    /* handheld black tube, open end aimed at the flame */
     g.save();g.translate(buzz,0);
     var sh=g.createLinearGradient(0,138,0,212);sh.addColorStop(0,"#4a454b");sh.addColorStop(.35,"#221d22");sh.addColorStop(1,"#0f0c10");
     box(120,138,104,74,7,sh);
