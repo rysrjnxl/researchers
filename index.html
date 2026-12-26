@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meet the researchers - Acoustic Fire Suppression</title>
+<meta name="claude:search" content="Project page for a frequency-modulated acoustic fire suppression system with embedded flame detection, made by researchers at City College of Tagaytay. Explains what the system does in three steps and profiles each researcher and the adviser. A clean mobile page with a sound wave that draws itself across the top. Also known as a thesis team page or project profile.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f4; --surface:#ffffff; --ink:#14232c; --muted:#4a5d68;
+  --wave:#0b7a85; --ember:#d9501a; --line:#cbd7dc; --onwave:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1a20; --surface:#16262e; --ink:#e8f0f3; --muted:#9fb3bd;
+    --wave:#4cc3cf; --ember:#ff7a45; --line:#2a3d47; --onwave:#0e1a20; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1a20; --surface:#16262e; --ink:#e8f0f3; --muted:#9fb3bd;
+  --wave:#4cc3cf; --ember:#ff7a45; --line:#2a3d47; --onwave:#0e1a20; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:40rem;margin:0 auto;padding:0 1.25rem}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,8vw,2.9rem);font-weight:700}
+h2{font-size:1.5rem;font-weight:600;margin-bottom:.9rem}
+header.hero{padding:2.75rem 0 1.5rem}
+.sub{color:var(--muted);margin:.9rem 0 0;max-width:34rem}
+.wave{display:block;width:100%;height:auto;margin:1.75rem 0 .4rem;overflow:visible}
+.wave path{fill:none;stroke:var(--wave);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:0;animation:draw 2.6s cubic-bezier(.4,0,.2,1) both}
+.wave circle{fill:var(--ember)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.cap{color:var(--muted);font-size:.9rem;margin:0}
+section{padding:1.75rem 0}
+section p{max-width:36rem;margin:0 0 1rem}
+ol.steps{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.9rem}
+ol.steps li{display:grid;grid-template-columns:2rem 1fr;gap:.75rem;align-items:start}
+ol.steps b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;
+  background:var(--wave);color:var(--onwave);font:700 .95rem/1 "Bricolage Grotesque",system-ui,sans-serif}
+ol.steps span{display:block}
+ol.steps strong{display:block}
+.people{display:grid;gap:0;border-top:1px solid var(--line)}
+.person{display:grid;grid-template-columns:56px 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--wave);color:var(--onwave);
+  display:grid;place-items:center;overflow:hidden;
+  font:700 1.1rem/1 "Bricolage Grotesque",system-ui,sans-serif}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.person h3{margin:0;font-size:1.05rem}
+.role{color:var(--muted);font-size:.92rem;margin:.1rem 0 .35rem}
+.person p{margin:0 0 .35rem;font-size:.97rem}
+.person a{color:var(--wave);font-weight:600;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:2px}
+footer{padding:1.75rem 0 2.5rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer p{margin:0 0 .3rem}
+@media (prefers-reduced-motion:reduce){.wave path{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Putting out fires with sound</h1>
+    <p class="sub">A frequency-modulated acoustic fire suppression system with embedded flame detection, built at City College of Tagaytay.</p>
+    <svg class="wave" id="wave" viewBox="0 0 640 90" role="img" aria-label="A sound wave whose pitch rises from left to right">
+      <path id="wavePath" pathLength="1" d=""/>
+      <circle cx="4" cy="45" r="6"/>
+    </svg>
+    <p class="cap">A low tone, the kind you feel more than you hear.</p>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <p>The system watches for flames with an infrared sensor. When it sees one, it plays a low-frequency tone through an amplifier and speaker. Research on acoustic extinguishing shows that low-frequency sound can disturb a small flame enough to put it out, with no water or chemicals.</p>
+    <ol class="steps">
+      <li><b>1</b><span><strong>Detect</strong>An infrared flame sensor watches the area.</span></li>
+      <li><b>2</b><span><strong>Connect</strong>The controller links to the amplifier over Bluetooth.</span></li>
+      <li><b>3</b><span><strong>Suppress</strong>A low-frequency tone plays through the speaker until the flame is out.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>The researchers</h2>
+    <div class="people" id="people"></div>
+  </section>
+
+  <footer>
+    <p>City College of Tagaytay</p>
+    <p>Frequency-modulated acoustic fire suppression system, 2026</p>
+  </footer>
+</div>
+
+<script>
+/* EDIT HERE: replace the text in brackets with the real details.
+   photo: leave "" for initials, or put a link/file name such as "photos/juan.jpg"
+   (photos only load when this page is hosted with those files next to it). */
+var PEOPLE = [
+  { name:"[Researcher 1 name]", role:"Researcher", bio:"[One sentence about this person.]", email:"[email@example.com]", photo:"" },
+  { name:"[Researcher 2 name]", role:"Researcher", bio:"[One sentence about this person.]", email:"[email@example.com]", photo:"" },
+  { name:"[Researcher 3 name]", role:"Researcher", bio:"[One sentence about this person.]", email:"[email@example.com]", photo:"" },
+  { name:"[Adviser name]",      role:"Research adviser", bio:"[One sentence about the adviser.]", email:"[email@example.com]", photo:"" }
+];
+
+(function(){
+  // Rising-pitch wave: the spacing between peaks shrinks from left to right
+  var d="", phase=0, W=640, x, f, y;
+  for(x=4;x<=W;x+=2){
+    f=0.006+(0.024-0.006)*(x/W);
+    phase+=2*Math.PI*f*2;
+    y=45+28*Math.sin(phase);
+    d+=(x===4?"M":"L")+x+" "+y.toFixed(1)+" ";
+  }
+  document.getElementById("wavePath").setAttribute("d",d);
+
+  var box=document.getElementById("people");
+  PEOPLE.forEach(function(p){
+    var row=document.createElement("div"); row.className="person";
+    var av=document.createElement("div"); av.className="avatar";
+    if(p.photo){ var im=document.createElement("img"); im.src=p.photo; im.alt=p.name; av.appendChild(im); }
+    else { av.textContent=p.name.replace(/[\[\]]/g,"").split(" ").filter(Boolean).slice(0,2)
+             .map(function(w){return w[0];}).join("").toUpperCase(); }
+    var info=document.createElement("div");
+    var h=document.createElement("h3"); h.textContent=p.name;
+    var r=document.createElement("div"); r.className="role"; r.textContent=p.role;
+    var b=document.createElement("p"); b.textContent=p.bio;
+    info.appendChild(h); info.appendChild(r); info.appendChild(b);
+    if(p.email){ var a=document.createElement("a"); a.textContent=p.email;
+      if(p.email.indexOf("@")>0 && p.email.charAt(0)!=="[") a.href="mailto:"+p.email;
+      info.appendChild(a); }
+    row.appendChild(av); row.appendChild(info); box.appendChild(row);
+  });
+})();
+</script>
+</body>
+</html>
