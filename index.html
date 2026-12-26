@@ -26,7 +26,6 @@ nav strong{font-family:"Bricolage Grotesque",sans-serif}
 nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0}
 nav a{color:#b9d0d8;text-decoration:none;font-size:.93rem;font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
 nav a:hover,nav a.on{color:#fff;border-color:var(--glow)}
-.progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ember);transform-origin:0 50%;transform:scaleX(0)}
 
 .hero{background:radial-gradient(90rem 40rem at 80% 0,var(--night2),var(--night));color:#fff;padding:4rem 0 3.5rem;overflow:hidden}
 .hero .wrap{display:grid;gap:2.5rem;align-items:center}
@@ -60,6 +59,10 @@ ol.steps{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:1.25rem}
 .num{font:700 .95rem "Bricolage Grotesque",sans-serif;color:var(--wave)}
 .steps h3{font-size:1.3rem;margin:.4rem 0}.steps p{margin:0;color:var(--muted)}
 
+.cut{margin:2.5rem 0 0;background:#081318;border:1px solid #234351;border-radius:1rem;padding:1rem}
+.cut canvas{display:block;width:100%;aspect-ratio:2/1}
+.cut p{margin:.5rem .25rem 0;color:#b9d0d8;min-height:3.3em;text-align:center}
+.cut small{display:block;color:#7f9aa5;text-align:center;font-size:.8rem}
 .people{display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem;margin-top:2.5rem}
 .person{flex:1 1 18rem;max-width:21rem;background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:2rem 1.25rem 1.5rem;text-align:center;transition:transform .3s,box-shadow .3s,border-color .3s}
 .person:hover{transform:translateY(-6px);box-shadow:0 20px 36px #0b1a2224;border-color:var(--wave)}
@@ -103,7 +106,7 @@ a:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
 <nav aria-label="Main"><div class="wrap">
   <strong>Acoustic Fire Suppression</strong>
   <ul><li><a href="#overview">Overview</a></li><li><a href="#how">How it works</a></li><li><a href="#team">Researchers</a></li></ul>
-</div><div class="progress" id="progress"></div></nav>
+</div></nav>
 
 <main>
 <div class="hero" id="overview"><div class="wrap">
@@ -122,6 +125,11 @@ a:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
 <section class="alt" id="how"><div class="wrap">
   <h2 class="reveal">What it does</h2>
   <p class="lead reveal">The system watches for flames with an infrared sensor. When it sees one, it plays a low-frequency tone through an amplifier and a subwoofer inside a handheld metal tube, which pushes out air toward the flame. Research on acoustic extinguishing shows that low-frequency sound can disturb a small flame enough to put it out, with no water or chemicals.</p>
+  <figure class="cut reveal">
+    <canvas id="cutaway" role="img" aria-label="Cutaway of the tube: the subwoofer cone moves back and forth, pushes the air inside, and pulses leave the opening until the flame goes out"></canvas>
+    <p id="cutText">The subwoofer moves the air inside the tube and sends it out of the opening to the flame.</p>
+    <small>Cutaway illustration, slowed down and not to scale</small>
+  </figure>
   <ol class="steps">
     <li class="reveal"><span class="num">Step 1</span><h3>Detect</h3><p>An infrared flame sensor in the handheld tube looks for fire.</p></li>
     <li class="reveal" style="--d:.12s"><span class="num">Step 2</span><h3>Connect</h3><p>The controller links to the amplifier over Bluetooth.</p></li>
@@ -170,10 +178,10 @@ var PEOPLE = [
     items.forEach(function(e){io.observe(e);});
   } else items.forEach(function(e){e.classList.add("done");});
 
-  var bar=document.getElementById("progress"), links=document.querySelectorAll("nav a"), ids=["overview","how","team"];
+  var links=document.querySelectorAll("nav a"), ids=["overview","how","team"];
   function onScroll(){
     var max=document.documentElement.scrollHeight-innerHeight;
-    bar.style.transform="scaleX("+(max?scrollY/max:0)+")";
+    
     var cur=0; ids.forEach(function(id,i){if(document.getElementById(id).getBoundingClientRect().top<innerHeight*.4)cur=i;});
     if(max-scrollY<2)cur=ids.length-1;
     links.forEach(function(a,i){a.classList.toggle("on",i===cur);});
@@ -249,6 +257,73 @@ var PEOPLE = [
     if("IntersectionObserver" in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;}).observe(document.getElementById("how").parentNode);
     (function loop(ms){if(visible)draw(ms||0);requestAnimationFrame(loop);})(0);
   }
+})();
+(function(){
+  var c=document.getElementById("cutaway"), g=c.getContext("2d"), out=document.getElementById("cutText");
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches, visible=true, last=-1;
+  var text=["The tube is already full of air. The subwoofer is at rest.",
+    "The tone makes the cone move back and forth, squeezing and releasing the air inside.",
+    "Each forward push drives a pulse of air out of the narrow opening toward the flame.",
+    "The repeated pulses disturb the flame until it goes out."];
+  function size(){var d=window.devicePixelRatio||1;c.width=c.clientWidth*d;c.height=c.clientWidth*.5*d;g.setTransform(c.width/640,0,0,c.width/640,0,0);}
+  function path(pts,fill,stroke,w){g.beginPath();pts.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);});
+    if(fill){g.closePath();g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.lineJoin="round";g.stroke();}}
+  function flame(x,y,s,t,lean){
+    [["#ff6a2b",1],["#ffb03a",.66],["#fff0b0",.34]].forEach(function(f,i){
+      var k=s*f[1], l=Math.sin(t*9+i)*4*s+lean;
+      g.fillStyle=f[0];g.beginPath();g.moveTo(x,y);
+      g.bezierCurveTo(x-36*k,y-4*k,x-20*k,y-42*k,x+l,y-84*k);
+      g.bezierCurveTo(x+20*k+l*.3,y-44*k,x+36*k,y-6*k,x,y);g.fill();});
+  }
+  var P=1.2, START=4.5, END=9.6, SPEED=150, MOUTH=392, FX=550;
+  function draw(ms){
+    var t=ms/1000, u=t%13, phase=u<2?0:u<START?1:u<END?2:3;
+    if(phase!==last){last=phase;out.textContent=text[phase];}
+    var amp=u<2?0:u<2.6?(u-2)/.6:u<END?1:u<END+.6?1-(u-END)/.6:0;
+    var w=2*Math.PI/P, move=Math.sin((u-START)*w)*amp;
+    var arrive=START+(FX-MOUTH)/SPEED, k=Math.min(1,Math.max(0,(u-arrive)/(END-arrive)));
+    var s=u>=END?0:1-k*k; if(u<1)s*=u;
+    g.clearRect(0,0,640,320);
+    /* air inside the tube */
+    for(var col=0;col<15;col++)for(var row=0;row<7;row++){
+      var x0=150+col*15+(row%2)*7, y=104+row*19, wave=Math.sin((u-START)*w-(x0-150)/34)*amp;
+      var squeeze=Math.cos((u-START)*w-(x0-150)/34)*amp;
+      g.fillStyle="rgba(150,232,240,"+(.45+.45*Math.max(0,squeeze))+")";
+      g.beginPath();g.arc(x0+wave*10,x0>350?160+(y-160)*(1-(x0-350)/80):y,2.6+Math.max(0,squeeze),0,7);g.fill();
+    }
+    /* tube walls with a narrow opening */
+    path([[60,80],[340,80],[MOUTH,130]],null,"#8e999f",8);
+    path([[60,240],[340,240],[MOUTH,190]],null,"#8e999f",8);
+    path([[60,80],[60,240]],null,"#8e999f",8);
+    /* subwoofer: magnet, coil, moving cone */
+    var d=move*13;
+    g.fillStyle="#4a454b";g.fillRect(68,128,28,64);
+    path([[96,146],[108+d,146],[108+d,174],[96,174]],"#c3ccd1");
+    path([[108+d,146],[140+d,94],[140+d,226],[108+d,174]],"#2c262d","#5fd6e0",4);
+    path([[140+d,94],[134,83]],null,"#5b5560",5);path([[140+d,226],[134,237]],null,"#5b5560",5);
+    /* pulses leaving the opening */
+    for(var n=0;START+n*P<END;n++){
+      var age=u-(START+n*P); if(age<0)continue;
+      var px=MOUTH+age*SPEED; if(px>630)continue;
+      var r=30+age*22, a=Math.max(0,1-(px-MOUTH)/250);
+      g.strokeStyle="rgba(150,232,240,"+a+")";g.lineWidth=4;g.beginPath();g.ellipse(px,160,9+age*5,r,0,0,7);g.stroke();
+      g.fillStyle="rgba(150,232,240,"+a+")";
+      for(var q=-1;q<=1;q+=2){g.beginPath();g.arc(px-4,160+q*r,4,0,7);g.fill();}
+    }
+    /* candle */
+    g.fillStyle="#c9d8de";g.fillRect(FX-13,200,26,58);
+    g.strokeStyle="#1d3844";g.lineWidth=2;g.beginPath();g.moveTo(40,259);g.lineTo(610,259);g.stroke();
+    if(s>0)flame(FX,200,s,t,k*(20+Math.sin(t*30)*7));
+    else if(u>=END)for(var j=0;j<3;j++){var m=((u-END)/2+j*.25)%1;g.fillStyle="rgba(180,200,210,"+.35*(1-m)+")";g.beginPath();g.arc(FX+Math.sin(m*7+j)*12,192-m*100,4+m*10,0,7);g.fill();}
+    g.font="500 "+Math.max(14,11*640/c.clientWidth)+"px Instrument Sans, sans-serif";g.textAlign="center";g.fillStyle="#8fabb6";
+    g.fillText("Subwoofer",104,284);g.fillText("Air inside tube",260,284);g.fillText("Opening",MOUTH,284);g.fillText("Flame",FX,284);
+  }
+  function still_frame(){draw(7300);out.textContent=text[2];}
+  size(); addEventListener("resize",function(){size();if(still)still_frame();});
+  if(still){still_frame();return;}
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;}).observe(c);
+  var t0=null;
+  (function loop(ms){if(visible){if(t0===null&&ms)t0=ms;draw(t0===null?0:ms-t0);}else t0=null;requestAnimationFrame(loop);})();
 })();
 </script>
 </body>
